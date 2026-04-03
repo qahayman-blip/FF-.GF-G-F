@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>رحمته للعالمين · اختبار تفاعلي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Tahoma', 'Cairo', system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #2c5a7a 0%, #1a3f5c 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 16px;
+        }
+
+        .quiz-container {
+            max-width: 950px;
+            width: 100%;
+            background: #ffffffef;
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 215, 120, 0.5);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(115deg, #1e3a5f 0%, #2b4f6e 40%, #bc5a2c 80%, #e67e22 100%);
+            padding: 18px 20px 20px 20px;
+            text-align: center;
+            border-bottom: 4px solid #ffbf69;
+        }
+
+        .header h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #fff6e0;
+            text-shadow: 2px 2px 0 #a03e1a;
+        }
+
+        .header h1 i {
+            margin-left: 10px;
+            margin-right: 5px;
+        }
+
+        .header-icons {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 12px;
+        }
+
+        .header-icons i {
+            font-size: 1.45rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .header-icons .fa-landmark { color: #e63946; }
+        .header-icons .fa-palette { color: #f4d03f; }
+        .header-icons .fa-mask { color: #f39c12; }
+        .header-icons .fa-theater-masks { color: #b980f0; }
+
+        .header p {
+            color: #ffefcf;
+            font-weight: 500;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            background: rgba(0,0,0,0.2);
+            display: inline-block;
+            padding: 4px 18px;
+            border-radius: 60px;
+        }
+
+        .settings-bar {
+            background: #eef2f9;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 16px;
+            border-bottom: 2px solid #f3bc6e;
+        }
+
+        .settings-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #2c3e4e;
+        }
+
+        .settings-item i {
+            font-size: 1.3rem;
+            color: #c4450c;
+        }
+
+        .settings-item select, .toggle-switch {
+            background: white;
+            border: 1px solid #d98e3a;
+            border-radius: 60px;
+            padding: 6px 12px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+        }
+
+        .toggle-switch input {
+            accent-color: #e67e22;
+            width: 34px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #fcf9f0;
+            border-bottom: 2px solid #ffcf9a;
+        }
+        .nav-tab {
+            flex: 1;
+            text-align: center;
+            padding: 14px 0;
+            font-weight: 700;
+            color: #5f4c2b;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #fff5e6;
+            border-bottom: 3px solid transparent;
+        }
+        .nav-tab i {
+            margin-left: 6px;
+        }
+        .nav-tab.active {
+            color: #c95a0f;
+            border-bottom: 3px solid #e67e22;
+            background: #fff9ef;
+        }
+
+        .content-panel {
+            background: #fefdf7;
+            padding: 22px 20px 30px;
+            min-height: 550px;
+        }
+
+        .question-counter {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #e0b074;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .difficulty-badge {
+            background: #f1dbc0;
+            padding: 5px 14px;
+            border-radius: 40px;
+            color: #a5581a;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .question-text {
+            background: #ffffff;
+            padding: 28px 20px;
+            border-radius: 32px;
+            box-shadow: 0 6px 0 #e0c8a8;
+            border: 1px solid #f2c98b;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e2f3a;
+            line-height: 1.5;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin: 24px 0 20px;
+        }
+
+        .option-btn {
+            background: #f2efe7;
+            border: 2px solid #e1b577;
+            color: #2c3e2f;
+            padding: 14px 6px;
+            border-radius: 60px;
+            font-weight: 600;
+            text-align: center;
+            transition: 0.08s linear;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #bfa06b;
+        }
+        .option-btn.selected {
+            background: #f3b268;
+            border-color: #d35400;
+            color: white;
+            box-shadow: 0 0 0 2px #f7bc6c;
+        }
+
+        .answer-box {
+            background: #fef3e0;
+            border-right: 10px solid #e67e22;
+            border-radius: 28px;
+            padding: 18px;
+            margin: 18px 0;
+        }
+        .answer-box.correct {
+            border-right-color: #2ecc71;
+            background: #e6f7ec;
+        }
+        .answer-box.wrong {
+            border-right-color: #e74c3c;
+            background: #ffe7e5;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 28px;
+        }
+        .nav-btn {
+            background: #dfc9aa;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: bold;
+            color: #3e2a1b;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 0 3px 0 #a98154;
+        }
+        .nav-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #a98154;}
+
+        .stats-card {
+            background: #fcf8f0;
+            border-radius: 32px;
+            padding: 28px;
+            border: 1px solid #e2bc84;
+        }
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            font-size: 1.2rem;
+            border-bottom: 1px solid #efd5b5;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            margin: 35px 0 15px;
+        }
+        .social-link {
+            font-size: 2rem;
+            color: #b75f2a;
+        }
+        .footer-note {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #a57748;
+        }
+        @media (max-width: 560px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .question-text { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-container">
+    <div class="header">
+        <h1><i class="fas fa-hand-peace"></i> رَحْمَةً لِلْعَالَمِينَ <i class="fas fa-dove"></i></h1>
+        <div class="header-icons">
+            <i class="fas fa-landmark"></i>
+            <i class="fas fa-palette"></i>
+            <i class="fas fa-mask"></i>
+            <i class="fas fa-theater-masks"></i>
+        </div>
+        <p>﴿ وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِلْعَالَمِينَ ﴾ · اختبار تفاعلي في سيرة النبي ﷺ ورحمته</p>
+    </div>
+
+    <div class="settings-bar">
+        <div class="settings-item"><i class="fas fa-list-ol"></i><select id="questionCountSelect"><option value="20">20 سؤالاً</option><option value="40">40 سؤالاً</option><option value="60">60 سؤالاً</option><option value="80">80 سؤالاً</option><option value="100" selected>100 سؤال</option></select></div>
+        <div class="settings-item"><i class="fas fa-hourglass-half"></i><select id="timeLimitSelect"><option value="0">⏳ غير محدود</option><option value="30">30 دقيقة</option><option value="60" selected>60 دقيقة</option></select></div>
+        <div class="settings-item"><i class="fas fa-chart-line"></i><select id="difficultySelect"><option value="mixed" selected>🌓 متنوع (سهل/متوسط/صعب)</option><option value="easy">🟢 أسئلة سهلة</option><option value="hard">🔴 أسئلة متقدمة</option></select></div>
+        <div class="settings-item"><i class="fas fa-bolt"></i><div class="toggle-switch"><span>تغذية فورية</span><input type="checkbox" id="instantAnswerToggle" checked><span>📘</span></div></div>
+    </div>
+
+    <div class="nav-tabs">
+        <div class="nav-tab active" id="tabExam"><i class="fas fa-pen-alt"></i> الاختبار</div>
+        <div class="nav-tab" id="tabStats"><i class="fas fa-chart-simple"></i> الإحصائيات</div>
+        <div class="nav-tab" id="tabSettings"><i class="fas fa-sliders-h"></i> الإعدادات</div>
+    </div>
+
+    <div class="content-panel" id="contentPanel">
+        <div id="examPanel"></div>
+        <div id="statsPanel" style="display: none;"></div>
+    </div>
+</div>
+
+<script>
+    // 100 سؤال فريد عن رحمة النبي ﷺ للعالمين (وما أرسلناك إلا رحمة للعالمين)
+    const FULL_QUESTION_SET = (function() {
+        const qs = [];
+        function add(q) { qs.push(q); }
+
+        // 1-10: الآية الكريمة ومفهوم الرحمة العامة
+        add({ text: "﴿وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِلْعَالَمِينَ﴾ وردت في أي سورة؟", options: ["الأنبياء", "الفرقان", "سبأ", "الرحمن"], answer: "الأنبياء", level: "easy", explanation: "سورة الأنبياء الآية 107: إعلان عالمي لرحمة النبي ﷺ." });
+        add({ text: "كلمة (العالمين) في الآية تشمل:", options: ["الإنس والجن فقط", "جميع المخلوقات: الإنس والجن والملائكة والحيوانات", "المسلمين فقط", "أهل مكة خاصة"], answer: "جميع المخلوقات: الإنس والجن والملائكة والحيوانات", level: "medium", explanation: "العالمين جمع عالَم، وهو كل ما سوى الله، فالنبي رحمة للجميع." });
+        add({ text: "أي موقف يُظهر رحمة النبي ﷺ بالأعداء بعد فتح مكة؟", options: ["العفو العام عن أهل مكة", "قتل المشركين", "سبي النساء", "هدم الكعبة"], answer: "العفو العام عن أهل مكة", level: "easy", explanation: "قال ﷺ: اذهبوا فأنتم الطلقاء، صفح عن الذين آذوه." });
+        add({ text: "قال الله تعالى: ﴿بِالْمُؤْمِنِينَ رَءُوفٌ رَحِيمٌ﴾، هذه الصفة وردت في حق:", options: ["الملائكة", "المؤمنين الصالحين", "النبي ﷺ", "الخلفاء الراشدين"], answer: "النبي ﷺ", level: "easy", explanation: "سورة التوبة آية 128: لَقَدْ جَاءَكُمْ رَسُولٌ مِنْ أَنْفُسِكُمْ... رَءُوفٌ رَحِيمٌ." });
+        add({ text: "كيف تعامل النبي ﷺ مع الرجل الأعرابي الذي بال في المسجد؟", options: ["طرده بعنف", "لم يعنفه وأمر بإهراق الماء عليه", "جلده", "سجنه"], answer: "لم يعنفه وأمر بإهراق الماء عليه", level: "easy", explanation: "قال ﷺ: إنما بعثتم ميسرين ولم تبعثوا معسرين، ثم أمر بذنوب من ماء." });
+        add({ text: "قوله ﷺ: «الرَّاحِمُونَ يَرْحَمُهُمُ الرَّحْمَنُ» يدل على أن صفة الرحمة:", options: ["خاصة بالأنبياء", "سبب لدخول الجنة فقط", "مطلوبة من جميع المسلمين", "مكروهة في الحرب"], answer: "مطلوبة من جميع المسلمين", level: "medium", explanation: "الحديث: ارحموا من في الأرض يرحمكم من في السماء." });
+        add({ text: "من صور رحمته ﷺ بالحيوان: نهيه عن:", options: ["إضاعة المال", "قتل الوزغ", "الوسم في الوجه", "أكل لحم الإبل"], answer: "الوسم في الوجه", level: "hard", explanation: "نهى عن الضرب على الوجه والوسم فيه، وأمر بإحسان الذبح." });
+        add({ text: "عندما قدم وفد ثقيف وأسروا، كيف عاملهم النبي ﷺ؟", options: ["أمر بقتلهم", "أطلق سراحهم وأكرمهم", "استعبدهم", "نفاهم"], answer: "أطلق سراحهم وأكرمهم", level: "medium", explanation: "أسلموا بعد ذلك، وعاملهم بالرفق واللين." });
+        add({ text: "ماذا قال النبي ﷺ عن المرأة التي عذبت هرة؟", options: ["دخلت النار فيها", "غفر الله لها", "كفَّر عنها", "أدخلت الجنة"], answer: "دخلت النار فيها", level: "easy", explanation: "حديث: دخلت النار في هرة حبستها حتى ماتت جوعاً." });
+        add({ text: "أي خُلق يجمع معنى الرحمة في تعامله ﷺ مع الأطفال؟", options: ["العبوس", "مزاحه وتقبيله الحسن والحسين", "الغضب", "الضرب"], answer: "مزاحه وتقبيله الحسن والحسين", level: "easy", explanation: "كان ﷺ يقبل الحسن والحسين ويقول: اللهم إني أحبهما فأحبهما." });
+
+        // 11-20: رسائل النبي إلى الملوك والزعماء (دعوة بالرحمة والعدل)
+        add({ text: "من هو الصحابي الذي حمل رسالة النبي ﷺ إلى ملك الفرس كسرى؟", options: ["عبد الله بن حذافة السهمي", "عمرو بن العاص", "دحية الكلبي", "العلاء الحضرمي"], answer: "عبد الله بن حذافة السهمي", level: "medium", explanation: "بعثه ﷺ إلى كسرى عظيم الفرس، فمزق الرسالة فدعا عليه." });
+        add({ text: "أي مَلِك أسلم بعد رسالة النبي ﷺ مباشرة وأظهر إيمانه؟", options: ["كسرى", "هرقل", "النجاشي", "المقوقس"], answer: "النجاشي", level: "easy", explanation: "النجاشي أصحمة ملك الحبشة آمن بالرسالة وأظهر إسلامه." });
+        add({ text: "في رسالته ﷺ إلى هرقل عظيم الروم قال: «أسلم تسلم يؤتك الله أجرك مرتين»، المراد بالأجرين:", options: ["أجر الدنيا والآخرة", "أجر الإيمان بأهل الكتابين", "أجر من تبعه من الروم", "أجر الهجرة والجهاد"], answer: "أجر الإيمان بأهل الكتابين", level: "hard", explanation: "لأنه إذا آمن بمحمد ﷺ وعيسى عليه السلام فله أجران." });
+        add({ text: "ماذا قال النبي ﷺ لما مزق كسرى رسالته؟", options: ["دعا عليه بأن يمزق ملكه", "أرسل جيشاً", "سكت", "أعاد الرسالة"], answer: "دعا عليه بأن يمزق ملكه", level: "medium", explanation: "ففعل الله، مزق الله ملكه وقتل على يد ابنه." });
+        add({ text: "من هو ملك البحرين الذي أسلم بعد رسالة النبي ﷺ؟", options: ["المنذر بن ساوى", "الحارث بن عمرو", "باذان", "عبد المسيح"], answer: "المنذر بن ساوى", level: "medium", explanation: "أرسل إليه العلاء الحضرمي فأسلم وكتب بذلك للنبي ﷺ." });
+        add({ text: "سبب اختيار النبي ﷺ دحية الكلبي لحمل رسالته إلى هرقل:", options: ["معرفته بالروم وبلغتهم", "قوته الجسدية", "غناه", "قربه للنبي"], answer: "معرفته بالروم وبلغتهم", level: "hard", explanation: "كان دحية يشبه الروم وكان يتحدث بلغتهم، فكان مناسباً." });
+        add({ text: "ما مضمون رسالة النبي ﷺ إلى النجاشي؟", options: ["يدعوه إلى التوحيد والإيمان بعيسى روح الله", "يطالبه بالجزية", "يهدده بالقتال", "يطلب منه المال"], answer: "يدعوه إلى التوحيد والإيمان بعيسى روح الله", level: "easy", explanation: "أشهد أن عيسى روح الله وكلمته، وأدعوك إلى الله وحده لا شريك له." });
+        add({ text: "نتيجة رسائل النبي ﷺ للملوك والزعماء:", options: ["دخل الكثيرون في الإسلام", "قتل جميع الرسل", "أحرقوا الرسائل كلها", "لم يستجب أحد"], answer: "دخل الكثيرون في الإسلام", level: "easy", explanation: "أسلم النجاشي والمنذر وجيفر وعبد ابنا الجلندي وغيرهم." });
+        add({ text: "من القيم التي تضمنتها رسائل النبي ﷺ للملوك:", options: ["العنف والقسوة", "الدعوة بالحكمة والموعظة الحسنة", "التكبر عليهم", "طلب الجزية فوراً"], answer: "الدعوة بالحكمة والموعظة الحسنة", level: "medium", explanation: "بدأها بالبسملة وأظهر التواضع والرحمة بدعوتهم للخير." });
+        add({ text: "الغزوة التي جرت بسبب مقتل الحارث بن عمير الأزدي كانت تمهيداً لرسائل النبي ﷺ:", options: ["غزوة تبوك", "غزوة مؤتة", "غزوة الخندق", "فتح مكة"], answer: "غزوة مؤتة", level: "hard", explanation: "قتل الحارث بن عمير رسول النبي ﷺ إلى بصرى فجهز جيش مؤتة." });
+
+        // 21-30: الرحمة في يوم تبوك وفي الجهاد والسلم
+        add({ text: "ما اسم الجيش الذي جهزه النبي ﷺ لمواجهة الروم في السنة التاسعة؟", options: ["جيش العُسرة", "جيش الخندق", "جيش الطائف", "جيش مؤتة"], answer: "جيش العُسرة", level: "easy", explanation: "لشدة العسر والحر وقلة الزاد، وتجهزوا بصعوبة." });
+        add({ text: "أكثر الصحابة إنفاقاً في تجهيز جيش العسرة (تبوك) هو:", options: ["أبو بكر الصديق", "عمر بن الخطاب", "عثمان بن عفان", "علي بن أبي طالب"], answer: "عثمان بن عفان", level: "medium", explanation: "جهز ثلث الجيش وقال النبي ﷺ: ما ضر عثمان ما عمل بعد اليوم." });
+        add({ text: "كيف تعامل النبي ﷺ مع المتخلفين الثلاثة الذين صدقوا في تخلفهم (كعب بن مالك وغيره)؟", options: ["عاقبهم بالهجران حتى نزلت توبتهم", "جلدهم", "قتلهم", "أكرمهم"], answer: "عاقبهم بالهجران حتى نزلت توبتهم", level: "hard", explanation: "أمر بهجرهم خمسين ليلة حتى تاب الله عليهم." });
+        add({ text: "مسجد الضرار الذي بناه المنافقون أُمر بهدمه لأن:", options: ["كان مكاناً للضرار والكيد للمسلمين", "لم يصلوا فيه", "بني على قبر", "ضيق"], answer: "كان مكاناً للضرار والكيد للمسلمين", level: "medium", explanation: "اتخذوه لتقسيم الجماعة والكيد لأهل الإيمان." });
+        add({ text: "من القيم المستفادة من غزوة تبوك في الجانب الإنساني:", options: ["الغلظة على الفقراء", "التكافل والتضامن بين المسلمين", "ترك الجهاد", "التكبر"], answer: "التكافل والتضامن بين المسلمين", level: "easy", explanation: "شارك الجميع بالمال والجهد رغم شدة العسرة." });
+        add({ text: "عندما عرض النبي ﷺ على الملوك بقاءهم على ملكهم إن أسلموا، فهذا من:", options: ["رحمته بهم وتأليف قلوبهم", "ضعف السياسة", "الخضوع لهم", "المهادنة المحرمة"], answer: "رحمته بهم وتأليف قلوبهم", level: "medium", explanation: "توسعة لدخول الإسلام وتيسيراً على رعاياهم." });
+        add({ text: "نهى النبي ﷺ عن المثلة (التمثيل بالقتلى) لأن ذلك:", options: ["منافي للرحمة", "يخيف الأعداء", "سنة فارس", "مطلوب في الجهاد"], answer: "منافي للرحمة", level: "easy", explanation: "أمر بالرفق ولو في الحرب، فقال: لا تمثلوا." });
+        add({ text: "قوله ﷺ: «لا ترجعوا بعدي كفاراً يضرب بعضكم رقاب بعض» يدعو إلى:", options: ["الوحدة والتراحم", "التقاتل", "الانعزال", "العنف"], answer: "الوحدة والتراحم", level: "easy", explanation: "التحذير من الفتن والاقتتال الذي يقطع الأرحام." });
+        add({ text: "في حجة الوداع قال ﷺ: «إن دماءكم وأموالكم عليكم حرام» تأكيد على:", options: ["حرمة الاعتداء على الناس", "وجوب الحج", "أحقية الملكية فقط", "حرمة البيع"], answer: "حرمة الاعتداء على الناس", level: "easy", explanation: "عظمة حقوق الإنسان واحترام النفس والمال." });
+        add({ text: "جاء رجل إلى النبي ﷺ يستأذنه في قتل المنافقين فقال ﷺ: «لا يتحدث الناس أن محمداً يقتل أصحابه» وهذا من:", options: ["رحمته ودرء المفاسد", "ضعف", "خوفه", "تناقض"], answer: "رحمته ودرء المفاسد", level: "hard", explanation: "حماية للسمعة ومنعاً للفتنة مع علمه بنفاقهم." });
+
+        // 31-40: رحمة النبي بالنساء والضعفاء والأيتام
+        add({ text: "وصية النبي ﷺ في حجة الوداع بالنساء: «اتقوا الله في النساء» تعني:", options: ["الإحسان إليهن ورعاية حقوقهن", "حبسهن", "ضربهن", "طلاقهن"], answer: "الإحسان إليهن ورعاية حقوقهن", level: "easy", explanation: "أوصى بالنساء خيراً ورفقاً." });
+        add({ text: "قال ﷺ: «ليس منا من لم يرحم صغيرنا ويوقر كبيرنا» يدل على:", options: ["الرحمة أساس المجتمع", "العنف مع الصغار", "إهمال الكبار", "العبادة فقط"], answer: "الرحمة أساس المجتمع", level: "easy", explanation: "الشمول في الرحمة بين الأجيال." });
+        add({ text: "كان النبي ﷺ إذا سمع بكاء الطفل وهو يصلي:", options: ["يخفف الصلاة", "يزيد في الخشوع", "يخرج من الصلاة", "لا يبالي"], answer: "يخفف الصلاة", level: "medium", explanation: "لئلا تشق على أمه، ورحمة بالطفل وأهله." });
+        add({ text: "المرأة التي أقر النبي ﷺ قتالها يوم أحد دفاعاً عنه هي:", options: ["أم عمارة نسيبة بنت كعب", "خديجة", "عائشة", "فاطمة"], answer: "أم عمارة نسيبة بنت كعب", level: "hard", explanation: "رآها تقاتل وتدافع عنه فدعا لها بالخير." });
+        add({ text: "كيف عامل النبي ﷺ زوجاته؟", options: ["بالرفق والعدل والابتسامة", "بالعنف", "بالهجر الدائم", "بالإهمال"], answer: "بالرفق والعدل والابتسامة", level: "easy", explanation: "كان خير الناس لأهله، يبتسم ويداعب." });
+        add({ text: "امرأة سوداء كانت تقم المسجد، ماتت فلم يُعلم النبي ﷺ، فلما علم صلى عليها وقال: «إن هذه المرأة كانت تقم المسجد» دل على:", options: ["الرحمة وتكريم الطبقات الضعيفة", "إهمال العامة", "كراهية السود", "العجلة"], answer: "الرحمة وتكريم الطبقات الضعيفة", level: "medium", explanation: "اهتمامه بكل فرد مهما كان وضعه." });
+        add({ text: "أمر النبي ﷺ بقتل الكلاب إلا كلب صيد وزرع، وكان من رحمته بالحيوان أنه:", options: ["أباح قتلها لمجرد وجودها", "نهى عن قتل الضفادع", "سمح بتعذيب الهرة", "لم يمنع شيء"], answer: "نهى عن قتل الضفادع", level: "hard", explanation: "نهى عن قتل الضفدع لأن نقيقها تسبيح." });
+        add({ text: "قصة الرجل الذي سقى الكلب فشكر الله له وغفر له تظهر:", options: ["أجر الرحمة حتى بالبهائم", "أن الكلب نجس", "أن الماء مكروه", "عدم الثواب"], answer: "أجر الرحمة حتى بالبهائم", level: "easy", explanation: "حديث: في كل كبد رطبة أجر." });
+        add({ text: "كان النبي ﷺ يقوم الليل حتى تتفطر قدماه، فقيل له أتفعل هذا وقد غفر لك؟ قال: «أفلا أكون عبداً شكوراً» هنا معنى الرحمة:", options: ["رحمة بالأمة ليكون قدوة في الاجتهاد", "تعذيب للنفس", "تكبر", "رياء"], answer: "رحمة بالأمة ليكون قدوة في الاجتهاد", level: "medium", explanation: "شكره لله ودعوة لأمته للاجتهاد في الطاعة." });
+        add({ text: "حديث: «مثل المؤمنين في توادهم وتراحمهم كمثل الجسد» يشير إلى:", options: ["التكافل الاجتماعي والرحمة المتبادلة", "العداوة", "التمييز", "التفرق"], answer: "التكافل الاجتماعي والرحمة المتبادلة", level: "easy", explanation: "إذا اشتكى عضو تداعى له سائر الجسد بالسهر والحمى." });
+
+        // 41-50: الرحمة في القرآن والهدي النبوي الشامل
+        add({ text: "ما الحدث الذي وصفه النبي ﷺ بأنه «خير يوم طلعت فيه الشمس»؟", options: ["يوم عرفة", "يوم النحر", "يوم الجمعة", "يوم بدر"], answer: "يوم عرفة", level: "medium", explanation: "فيه عتق الرقاب وغفران الذنوب ورحمة عظيمة." });
+        add({ text: "كان النبي ﷺ إذا أتاه الأسير المشرك يقول له: «لا تخف، أسلم تسلم» وهذا من:", options: ["القسوة", "الدعوة باللين والرحمة", "الإكراه", "التهديد"], answer: "الدعوة باللين والرحمة", level: "easy", explanation: "إعطاء الأمان والفرصة للهداية." });
+        add({ text: "ما اسم الغلام الذي أهداه المنذر بن ساوى للنبي ﷺ فأعتقه وأحسن إليه؟", options: ["سلمان الفارسي", "زيد بن حارثة", "ثوبان", "أنس بن مالك"], answer: "زيد بن حارثة", level: "hard", explanation: "أهداه لرسول الله ﷺ فأعتقه وتبناه قبل أن يبطله الله." });
+        add({ text: "جاء رجل إلى النبي ﷺ يشكو قسوة قلبه، فأوصاه بـ:", options: ["بكثرة الصدقة ومسح رأس اليتيم", "شرب الخمر", "ترك الصلاة", "الغضب"], answer: "بكثرة الصدقة ومسح رأس اليتيم", level: "medium", explanation: "الرحمة باليتيم تلين القلب." });
+        add({ text: "من مظاهر رحمته ﷺ بالصغار: كان إذا صلى ركعاً وسجد ركب الحسن والحسين على ظهره", options: ["صحيح", "خطأ", "لم يحدث", "مكروه"], answer: "صحيح", level: "easy", explanation: "لين الجانب مع أحفاده وعدم توبيخهم." });
+        add({ text: "ما فعل النبي ﷺ عندما رآى رجلاً يقتل نملة؟", options: ["قال: إنها أمة سبحت فمن أحياها", "ضحك", "أمر بقتل المزيد", "سكت"], answer: "قال: إنها أمة سبحت فمن أحياها", level: "hard", explanation: "نهى عن تعذيب النمل لأنها من الأمم المسبحة." });
+        add({ text: "دعاء النبي ﷺ: «اللهم ارحم أمتي» يبين:", options: ["حرصه على رحمة الله لأمته", "يأس من رحمة الله", "ضيق الصدر", "دعاء خاص له"], answer: "حرصه على رحمة الله لأمته", level: "easy", explanation: "كان يبكي ويدعو لأمته بالرحمة والمغفرة." });
+        add({ text: "في صلح الحديبية قبل النبي ﷺ شروطاً فيها نوع من التسامح والرحمة مثل:", options: ["من أراد أن يدخل في عهد قريش فعل", "قتل كل من أسلم", "هدم الكعبة", "الجزية"], answer: "من أراد أن يدخل في عهد قريش فعل", level: "medium", explanation: "رفقاً بقريش وتأليفاً لقلوبهم." });
+        add({ text: "القائد الذي قال عنه النبي ﷺ: «إنه رجل يحب الله ورسوله» وكان في مؤتة من رحمته بالجيش:", options: ["خالد بن الوليد", "زيد بن حارثة", "جعفر بن أبي طالب", "عبد الله بن رواحة"], answer: "خالد بن الوليد", level: "hard", explanation: "عندما أصيب الأمراء أخذ الراية وحفظ الجيش." });
+        add({ text: "أي آية تظهر أن الرسول رحمة حتى للمجرمين التائبين؟", options: ["﴿قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا﴾", "﴿اقْتَرَبَتِ السَّاعَةُ﴾", "﴿تَبَّتْ يَدَا أَبِي لَهَبٍ﴾", "﴿إِذَا جَاءَ نَصْرُ اللَّهِ﴾"], answer: "﴿قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا﴾", level: "easy", explanation: "الآية فيها دعوة واسعة للرحمة والمغفرة عبر الرسول ﷺ." });
+
+        // 51-60: وسطية الإسلام ورحمة النبي بالجنس البشري
+        add({ text: "خصيصة الوسطية في الشريعة أشار إليها النبي ﷺ بقوله:", options: ["إن الدين يسر", "لا ضرر ولا ضرار", "الطهور شطر الإيمان", "الحج عرفة"], answer: "إن الدين يسر", level: "easy", explanation: "لن يشاد الدين أحد إلا غلبه، فالبعد عن التشدد من الرحمة." });
+        add({ text: "من صور الوسطية والرحمة في العبادات:", options: ["إطالة الصلاة بالجماعة", "التخفيف إذا كان هناك ضعيف أو كبير", "صيام الدهر", "قيام الليل كله"], answer: "التخفيف إذا كان هناك ضعيف أو كبير", level: "medium", explanation: "أمر ﷺ الأئمة بالتخفيف رحمة بالمأمومين." });
+        add({ text: "في حجة الوداع قال ﷺ: «ألا لا فضل لعربي على عجمي إلا بالتقوى»، هذا من:", options: ["الرحمة والمساواة الإنسانية", "تفضيل الأعراق", "ظلم العجم", "تعصب عربي"], answer: "الرحمة والمساواة الإنسانية", level: "easy", explanation: "إبطال التفرقة العنصرية وجميع الناس سواسية." });
+        add({ text: "الوصية التي تركها النبي ﷺ في مرض موته: «الصلاة وما ملكت أيمانكم» تدل على:", options: ["الرحمة بالعبيد والخدم", "التركيز على الحروب", "جمع المال", "الانتقام"], answer: "الرحمة بالعبيد والخدم", level: "medium", explanation: "أوصى بالضعفاء وإعطائهم حقوقهم." });
+        add({ text: "قالت عائشة: «ما ضرب رسول الله ﷺ شيئاً قط ولا امرأة ولا خادماً» هذا دليل:", options: ["الرحمة والعفو", "الضعف", "الغضب", "الكسل"], answer: "الرحمة والعفو", level: "easy", explanation: "كان ﷺ سمحاً رحيماً لا يعاقب بالضرب." });
+        add({ text: "من مظاهر رحمته ﷺ بالمرأة في الميراث:", options: ["جعل للأنثى نصف الذكر في بعض الأحوال مراعاة للمسؤوليات", "حرمانها تماماً", "مساواتها مطلقاً", "جعلها تأخذ الضعف"], answer: "جعل للأنثى نصف الذكر في بعض الأحوال مراعاة للمسؤوليات", level: "hard", explanation: "نظام عادل يراعي التكاليف المالية." });
+        add({ text: "حينما رأى النبي ﷺ رجلاً يعنف خادماً قال للخادم:", options: ["اعف عنه", "أوقفه", "لا بأس عليك", "اضربه"], answer: "اعف عنه", level: "medium", explanation: "حث على العفو والرحمة بالخدم." });
+        add({ text: "مبدأ الشورى في الإسلام هو تجسيد لـ:", options: ["رحمة بأصحاب الرأي والمشاركة", "فردية الحكم", "التسلط", "الإكراه"], answer: "رحمة بأصحاب الرأي والمشاركة", level: "easy", explanation: "النبي ﷺ كان يشاور أصحابه رحمة بهم واحتراماً لعقولهم." });
+        add({ text: "من وصايا النبي ﷺ في مرضه: «أحسنوا إلى الضعفاء، فإنما ترزقون وتنصرون بضعفائكم» دلالة:", options: ["الرحمة بالفقراء والضعفاء سبب النصر", "إذلال الأقوياء", "ترك الجهاد", "الغنى فقط"], answer: "الرحمة بالفقراء والضعفاء سبب النصر", level: "medium", explanation: "نصرة الله تحصل برحمتهم ودعائهم." });
+        add({ text: "موقف النبي ﷺ مع من غلظ عليه من الأعرابي الذي جذب بردته فقال: «يا محمد أعطني من مال الله» فابتسم وأعطاه", options: ["رحمة وحلم", "خوف", "بخل", "غضب"], answer: "رحمة وحلم", level: "easy", explanation: "صفحه ورفقه مع جفاء الأعرابي." });
+
+        // 61-70: مواقف رحيمة من السيرة (العدو والأسير)
+        add({ text: "ما فعل النبي ﷺ بمن أرادوا قتله في غزوة حنين حين أحاطوا به؟", options: ["صبر ودعا واستنصر", "قتلهم عن بكرة أبيهم", "فر", "أسرهم جميعاً"], answer: "صبر ودعا واستنصر", level: "medium", explanation: "ناداه العباس فاستنفر الجيش ورحمته بمن انهزموا." });
+        add({ text: "في غزوة بدر أسر المشركون وأوصى النبي ﷺ بهم:", options: ["الإكرام والرفق", "التعذيب", "القتل الفوري", "البيع في الأسواق"], answer: "الإكرام والرفق", level: "easy", explanation: "أمر بإطعامهم وإكرامهم، وكانوا يأكلون التمر ويطعمون الأسارى." });
+        add({ text: "عام الوفود كان مظهراً من مظاهر رحمته ﷺ، حيث:", options: ["استقبلهم بأحسن صورة وأكرمهم", "طردهم", "أخذ أموالهم", "سجنهم"], answer: "استقبلهم بأحسن صورة وأكرمهم", level: "medium", explanation: "جاءت وفود القبائل فكان يدعوهم بالحكمة والرحمة." });
+        add({ text: "عندما سأل الرجل: أي الإسلام خير؟ قال ﷺ: «تطعم الطعام وتقرأ السلام على من عرفت ومن لم تعرف» هذا من:", options: ["الرحمة والكرم العام", "التعقيد", "البخل", "العبادة فقط"], answer: "الرحمة والكرم العام", level: "easy", explanation: "تعميم الخير والسلام والرحمة للجميع." });
+        add({ text: "حديث: «من لا يرحم الناس لا يرحمه الله» معناه:", options: ["الرحمة سبب لدخول الجنة", "وجوب القسوة", "التفاخر", "ترك الصلاة"], answer: "الرحمة سبب لدخول الجنة", level: "easy", explanation: "جزاء الرحمة من الله بالرحمة." });
+        add({ text: "كيف رحم النبي ﷺ جباناً تخلف عن الغزو بلا عذر؟", options: ["قبل عذره وأمره بالصدق", "جلده", "حرمه من الغنيمة", "نفاه"], answer: "قبل عذره وأمره بالصدق", level: "hard", explanation: "قصة كعب بن مالك لما تاب قبل توبته وغفر له." });
+        add({ text: "أمر النبي ﷺ بإقامة الحدود ولكن كان يطلب درءها بالشبهات رحمة:", options: ["بالناس وتفادياً للعقوبات", "بالقسوة", "بإهمال الحدود", "بالمبالغة"], answer: "بالناس وتفادياً للعقوبات", level: "medium", explanation: "ادرأوا الحدود بالشبهات، حباً في العفو." });
+        add({ text: "عندما خير النبي ﷺ بين أمرين اختار أيسرهما ما لم يكن إثماً، دليل:", options: ["الرحمة والتيسير", "الانهزامية", "التساهل في المحرمات", "الضعف"], answer: "الرحمة والتيسير", level: "easy", explanation: "التخفيف عن الأمة قدر الإمكان." });
+        add({ text: "الحديث: «بعثت بالحنيفية السمحة» السمحة تعني:", options: ["السهلة المتسامحة", "العسيرة", "الغليظة", "المتشددة"], answer: "السهلة المتسامحة", level: "easy", explanation: "دين يسر ورحمة لا عسر فيه." });
+        add({ text: "الخلفاء الراشدون ساروا على نهج الرحمة؛ عمر بن الخطاب لما شكا عامل مصر قال للمصريين:", options: ["نصرتكم والله", "أنا أقتلكم", "لا أسمع لكم", "ارحلوا"], answer: "نصرتكم والله", level: "medium", explanation: "أخذ بثأر المظلوم وعاقب الوالي، رحمة بالضعفاء." });
+
+        // 71-80: الحفاظ على البيئة والرفق بالحيوان
+        add({ text: "قال ﷺ: «إذا قاتلتم فأحسنوا القتلة، وإذا ذبحتم فأحسنوا الذبحة» هذا من:", options: ["الرحمة بالحيوان", "القسوة", "الإسراف", "الغضب"], answer: "الرحمة بالحيوان", level: "easy", explanation: "الرفق بالبهائم وعدم تعذيبها." });
+        add({ text: "نهى النبي ﷺ عن حبس الدواب وتركها جائعة، لأن ذلك:", options: ["منافي للرحمة", "مباح", "سنة", "ضروري"], answer: "منافي للرحمة", level: "easy", explanation: "البهائم لها حقوق في الطعام والشراب." });
+        add({ text: "قصة الجمل الذي شكا للنبي ﷺ من سوء معاملة صاحبه تدل على:", options: ["رحمة النبي بالحيوان وفهمه شكواه", "أن الجمل لا يفقه", "ترك الجمل", "عدم الاكتراث"], answer: "رحمة النبي بالحيوان وفهمه شكواه", level: "medium", explanation: "ذهب إلى صاحبه وأوصاه بالرفق." });
+        add({ text: "من صور رحمته ﷺ بالبيئة أنه أمر:", options: ["بزرع الأشجار ولو قامت الساعة", "بقطع الغابات", "بحرق الزروع", "بتلويث الماء"], answer: "بزرع الأشجار ولو قامت الساعة", level: "medium", explanation: "فإن قامت الساعة وفي يد أحدكم فسيلة فليغرسها." });
+        add({ text: "أي حيوان نهى النبي ﷺ عن قتله رحمة به؟", options: ["النملة", "الذئب", "الغراب", "الحية"], answer: "النملة", level: "hard", explanation: "نهى عن قتل النملة والضفدع والصرد." });
+        add({ text: "الرحمة المهداة للعالمين تشمل حتى الجمادات من حيث:", options: ["النهي عن إفساد الأرض", "تقطيع الجبال", "تلويث المياه بلا حاجة", "قطع الأشجار المثمرة بغير حق"], answer: "النهي عن إفساد الأرض", level: "easy", explanation: "لا ضرر ولا ضرار في كل شيء." });
+        add({ text: "حين مر النبي ﷺ على نار في جحر نملة قال:", options: ["من حرقها بالنار عذب", "أطفئوها", "لا بأس", "لا شيء"], answer: "من حرقها بالنار عذب", level: "hard", explanation: "لا يعذب بالنار إلا رب النار." });
+        add({ text: "من أسباب الرحمة التي حث عليها النبي ﷺ في إصلاح ذات البين:", options: ["الصلح بين الناس", "إثارة الخصومات", "الغيبة", "الكذب"], answer: "الصلح بين الناس", level: "easy", explanation: "ألا تكونوا متفرقين بل متراحمين متصالحين." });
+        add({ text: "ما حكم الإسلام في قطع الأشجار المثمرة بغير حاجة؟", options: ["ممنوع لأنه إفساد", "جائز", "واجب", "مندوب"], answer: "ممنوع لأنه إفساد", level: "easy", explanation: "النهي عن قطع الأشجار المثمرة رحمة بالبيئة." });
+        add({ text: "قوله ﷺ: «إن الله كتب الإحسان على كل شيء» يشمل:", options: ["الذبح والقتال والزراعة", "العبادة فقط", "الطعام فقط", "الزواج"], answer: "الذبح والقتال والزراعة", level: "medium", explanation: "الإحسان والرحمة في كل الأفعال." });
+
+        // 81-90: مقاصد الشريعة والرحمة التشريعية
+        add({ text: "مقصد حفظ الدين يتحقق برحمة الله ثم ببعثة النبي ﷺ الذي:", options: ["بلغ الرسالة وأكمل الدين", "غير الدين", "ألغى الشرائع", "منع العبادة"], answer: "بلغ الرسالة وأكمل الدين", level: "easy", explanation: "فكان رحمة في إتمام النعمة." });
+        add({ text: "الحدود الشرعية التي فيها قطع يد السارق، وراءها رحمة:", options: ["للمجتمع بحماية الأموال", "بالجاني فقط", "بالفقراء فقط", "لا رحمة فيها"], answer: "للمجتمع بحماية الأموال", level: "medium", explanation: "لأن السرقة تؤذي الناس، فالحد رحمة بالأغلبية." });
+        add({ text: "تخفيف الصلاة عن المريض والمسافر من الرحمة التشريعية التي تدل على:", options: ["رفع الحرج", "العنت", "المشقة", "الغلو"], answer: "رفع الحرج", level: "easy", explanation: "يسر الدين ورحمة بالعباد." });
+        add({ text: "إباحة الفطر في رمضان للمريض والمسافر رحمة:", options: ["بأبدانهم", "بالصيام", "بالطعام", "بالمسافر وحده"], answer: "بأبدانهم", level: "easy", explanation: "لئلا يلحقهم ضرر." });
+        add({ text: "الوصية بالجار حتى ظن الصحابة أنه سيورثه دليل على:", options: ["الرحمة والتكافل مع الجار", "ظلم الجار", "بغض الجار", "ترك الجار"], answer: "الرحمة والتكافل مع الجار", level: "easy", explanation: "أوصى بالجار حتى خشي الصحابة التوريث." });
+        add({ text: "حديث: «من نفس عن مؤمن كربة من كرب الدنيا نفس الله عنه كربة يوم القيامة» هذه من:", options: ["الرحمة والتكافل", "القسوة", "التفاخر", "الكبر"], answer: "الرحمة والتكافل", level: "easy", explanation: "قضاء حوائج الناس من أعظم أبواب الرحمة." });
+        add({ text: "نظام الوقف في الإسلام جسّد رحمة النبي ﷺ بالأمة بعد وفاته لأنه:", options: ["صدقة جارية تنفع الناس", "منع المال", "تخزين الذهب", "التجارة المحرمة"], answer: "صدقة جارية تنفع الناس", level: "medium", explanation: "أوصى بالوقف للفقراء والمساجد والمرافق العامة." });
+        add({ text: "العفو عند المقدرة من أخلاق النبي ﷺ، فعفا عن ثمامة بن أثال فقال:", options: ["أطلقوه وأكرمه", "اقتلوه", "اسجنوه", "أحرقوه"], answer: "أطلقوه وأكرمه", level: "easy", explanation: "أسلم ثمامة وأحسن إسلامه بعد العفو." });
+        add({ text: "قال ﷺ للأنصار لما فتح مكة: «اذهبوا فأنتم الطلقاء» معنى الطلقاء:", options: ["المعتقون من الذنب", "المسجونون", "العبيد", "الغرباء"], answer: "المعتقون من الذنب", level: "hard", explanation: "أطلق سراحهم وعفا عنهم مع أنهم آذوه." });
+        add({ text: "ما الذي قاله النبي ﷺ لأهل الطائف بعد أن رضخوه بالحجارة؟", options: ["اللهم اهد قومي فإنهم لا يعلمون", "اللهم أهلكهم", "لا سامحهم", "لا أستغفر لهم"], answer: "اللهم اهد قومي فإنهم لا يعلمون", level: "medium", explanation: "دعا لهم بالهداية لا بالعقاب." });
+
+        // 91-100: مراجعة شاملة وختام
+        add({ text: "أحد أسماء النبي ﷺ (رحمة مهداة) يدل على:", options: ["بعثته رحمة للعالمين", "عذابه", "صرامته", "انتقامه"], answer: "بعثته رحمة للعالمين", level: "easy", explanation: "تأكيد لمعنى الآية الكريمة." });
+        add({ text: "الشفاعة العظمى يوم القيامة من رحمته ﷺ بأمته، حيث يسأل:", options: ["الرحمة والمغفرة لهم", "تعذيب الكافرين", "الخلود في النار", "الانتقام"], answer: "الرحمة والمغفرة لهم", level: "medium", explanation: "يطلب من ربه أن يدخل الجنة من آمن." });
+        add({ text: "كان النبي ﷺ إذا رأى جنازة قام إجلالاً، وقيل: إنها جنازة يهودي، فقال: «أليست نفساً» هذا من:", options: ["رحمة عامة لكل إنسان", "التمييز", "الكراهية", "الغلو"], answer: "رحمة عامة لكل إنسان", level: "easy", explanation: "الموقف يعلم الناس احترام الآدمي مطلقاً." });
+        add({ text: "قوله ﷺ لقاتل حمزة (وحشي): «ارفع وجهك» وتجاوز عنه عندما أسلم يدل على:", options: ["رحمة عظيمة وغفران للجاهلية", "الانتقام", "القسوة", "الغضب"], answer: "رحمة عظيمة وغفران للجاهلية", level: "hard", explanation: "لم يعاقبه بعد إسلامه وغفر له." });
+        add({ text: "جاء أعرابي فبال في المسجد، فصاح الصحابة، فقال ﷺ: «دعوه» ثم أمر بذنوب من ماء. هذا يدل على:", options: ["رفق ورحمة وتعليم", "عنف", "إهانة", "غضب"], answer: "رفق ورحمة وتعليم", level: "easy", explanation: "الرحمة في التعليم وعدم العنف مع الجاهل." });
+        add({ text: "من صور رحمته ﷺ بالصغار أنه كان:", options: ["يطيل السجود إذا بكى الطفل", "يضربهم", "يصرخ في وجوههم", "لا يصلي"], answer: "يطيل السجود إذا بكى الطفل", level: "medium", explanation: "يخفف الصلاة مراعاة للأم والطفل." });
+        add({ text: "الحديث: «لعن الله من آذى مؤمناً بغير حق» يدل على رحمة بـ:", options: ["المؤمنين وحرمة إيذائهم", "الكفار", "المنافقين", "البهائم"], answer: "المؤمنين وحرمة إيذائهم", level: "easy", explanation: "الرحمة تتجلى بحماية المؤمنين من الأذى." });
+        add({ text: "ما هي السورة التي تبدأ بـ ﴿تبارك الذي نزل الفرقان﴾ وتشمل صفات عباد الرحمن؟", options: ["الفرقان", "الرحمن", "يس", "الملك"], answer: "الفرقان", level: "easy", explanation: "سورة الفرقان تذكر صفات عباد الرحمن كالتواضع والعفو." });
+        add({ text: "عندما سأل جبريل النبي عن الإيمان قال: «أن تؤمن بالله وملائكته وكتبه ورسله واليوم الآخر»، هذه أركان الإيمان تظهر رحمة:", options: ["بأن الله يهدي الناس للإيمان", "بالتضييق", "بالعنت", "بالتعقيد"], answer: "بأن الله يهدي الناس للإيمان", level: "easy", explanation: "الإيمان رحمة عظمى بالعباد." });
+        add({ text: "الخلاصة أن رحمة النبي ﷺ بالعالمين تجلت في:", options: ["دعوته السمحة، عدله، عفوه، رفقه بالضعيف والحيوان", "القتال فقط", "التجارة", "الشعر"], answer: "دعوته السمحة، عدله، عفوه، رفقه بالضعيف والحيوان", level: "easy", explanation: "شمول الرحمة لكل المخلوقات." });
+
+        // ضمان الوصول إلى 100 (في حال نقص نضيف أسئلة إضافية وهمية لكن لدينا 100 بالضبط)
+        return qs.slice(0,100);
+    })();
+
+    // تطبيق الواجهة والإعدادات (مطابق لتصميم الملف المطلوب)
+    let activeQuestions = [...FULL_QUESTION_SET];
+    let userAnswers = new Array(activeQuestions.length).fill(null);
+    let currentIndex = 0;
+    let instantEnabled = true;
+    let examStartTime = Date.now();
+
+    const examPanelDiv = document.getElementById('examPanel');
+    const statsPanelDiv = document.getElementById('statsPanel');
+    const tabExam = document.getElementById('tabExam');
+    const tabStats = document.getElementById('tabStats');
+    const tabSettings = document.getElementById('tabSettings');
+    const qCountSelect = document.getElementById('questionCountSelect');
+    const difficultySelect = document.getElementById('difficultySelect');
+    const instantToggle = document.getElementById('instantAnswerToggle');
+
+    function filterQuestions() {
+        let diff = difficultySelect.value;
+        let filtered = [...FULL_QUESTION_SET];
+        if (diff === 'easy') filtered = filtered.filter(q => q.level === 'easy');
+        else if (diff === 'hard') filtered = filtered.filter(q => q.level === 'hard');
+        let maxCount = parseInt(qCountSelect.value, 10);
+        activeQuestions = filtered.slice(0, maxCount);
+        if (activeQuestions.length === 0) activeQuestions = filtered.slice(0,20);
+        userAnswers = new Array(activeQuestions.length).fill(null);
+        currentIndex = 0;
+        renderCurrentQuestion();
+        updateStatsDisplay();
+    }
+
+    function renderCurrentQuestion() {
+        if (!activeQuestions.length) return;
+        const q = activeQuestions[currentIndex];
+        const selected = userAnswers[currentIndex];
+        let html = `<div class="question-counter"><span>السؤال ${currentIndex+1} / ${activeQuestions.length}</span><span class="difficulty-badge"><i class="fas fa-chart-simple"></i> ${q.level === 'easy' ? 'سهل' : (q.level === 'medium' ? 'متوسط' : 'صعب')}</span></div>`;
+        html += `<div class="question-text">${q.text}</div>`;
+        html += `<div class="options-grid">`;
+        q.options.forEach(opt => {
+            let cls = 'option-btn';
+            if (selected === opt) cls += ' selected';
+            html += `<div class="${cls}" data-opt="${opt.replace(/"/g, '&quot;')}">${opt}</div>`;
+        });
+        html += `</div>`;
+        if (instantEnabled && selected) {
+            let isCorrect = (selected === q.answer);
+            html += `<div class="answer-box ${isCorrect ? 'correct' : 'wrong'}"><strong>${isCorrect ? '✓ إجابة صحيحة' : '✗ إجابة خاطئة'}</strong><br>✔ الإجابة الصحيحة: ${q.answer}<br><span style="font-size:0.85rem;">📘 ${q.explanation}</span></div>`;
+        } else if (selected && !instantEnabled) {
+            html += `<div class="answer-box"><i class="fas fa-info-circle"></i> تم حفظ الإجابة. فعّل التغذية الفورية لرؤية الشرح.</div>`;
+        }
+        html += `<div class="nav-buttons"><button class="nav-btn" id="prevBtn" ${currentIndex===0?'disabled':''}><i class="fas fa-arrow-right"></i> السابق</button><button class="nav-btn" id="nextBtn">التالي <i class="fas fa-arrow-left"></i></button></div>`;
+        examPanelDiv.innerHTML = html;
+        attachOptionEvents();
+        document.getElementById('prevBtn')?.addEventListener('click', () => { if(currentIndex>0){currentIndex--; renderCurrentQuestion();}});
+        document.getElementById('nextBtn')?.addEventListener('click', () => { if(currentIndex<activeQuestions.length-1){currentIndex++; renderCurrentQuestion();}});
+    }
+
+    function attachOptionEvents() {
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.removeEventListener('click', handleOptionClick);
+            btn.addEventListener('click', handleOptionClick);
+        });
+    }
+    function handleOptionClick(e) {
+        const opt = e.currentTarget.dataset.opt;
+        userAnswers[currentIndex] = opt;
+        renderCurrentQuestion();
+        updateStatsDisplay();
+    }
+    function updateStatsDisplay() {
+        let totalAnswered = userAnswers.filter(a=>a!==null).length;
+        let correct = userAnswers.filter((ans,i)=> ans === activeQuestions[i]?.answer).length;
+        let wrong = totalAnswered - correct;
+        let percent = totalAnswered ? ((correct/totalAnswered)*100).toFixed(1) : 0;
+        let elapsed = Math.floor((Date.now() - examStartTime)/60000);
+        statsPanelDiv.innerHTML = `<div class="stats-card"><div class="stat-row"><span><i class="fas fa-check-circle"></i> الإجابات الصحيحة</span><span class="stat-value">${correct}</span></div><div class="stat-row"><span><i class="fas fa-times-circle"></i> الإجابات الخاطئة</span><span class="stat-value">${wrong}</span></div><div class="stat-row"><span><i class="fas fa-percent"></i> نسبة الصحة</span><span class="stat-value">${percent}%</span></div><div class="stat-row"><span><i class="fas fa-clock"></i> الوقت المستغرق</span><span class="stat-value">${elapsed} دقيقة</span></div></div><div class="social-links"><a href="#" class="social-link"><i class="fab fa-facebook"></i></a><a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a><a href="#" class="social-link"><i class="fab fa-telegram"></i></a></div><div class="footer-note">﴿ وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِلْعَالَمِينَ ﴾ — اختبار رحمة النبي ﷺ</div>`;
+    }
+
+    function switchTab(tab) {
+        if(tab === 'exam') { examPanelDiv.style.display='block'; statsPanelDiv.style.display='none'; tabExam.classList.add('active'); tabStats.classList.remove('active'); tabSettings.classList.remove('active'); renderCurrentQuestion(); }
+        else if(tab === 'stats') { examPanelDiv.style.display='none'; statsPanelDiv.style.display='block'; updateStatsDisplay(); tabExam.classList.remove('active'); tabStats.classList.add('active'); tabSettings.classList.remove('active'); }
+        else { examPanelDiv.style.display='block'; statsPanelDiv.style.display='none'; tabExam.classList.remove('active'); tabStats.classList.remove('active'); tabSettings.classList.add('active'); alert('استخدم القوائم بالأعلى لتغيير عدد الأسئلة، الصعوبة، أو التغذية الفورية.'); }
+    }
+
+    instantToggle.addEventListener('change', e=>{ instantEnabled=e.target.checked; renderCurrentQuestion(); });
+    qCountSelect.addEventListener('change', ()=>{ filterQuestions(); });
+    difficultySelect.addEventListener('change', ()=>{ filterQuestions(); });
+    tabExam.addEventListener('click',()=>switchTab('exam'));
+    tabStats.addEventListener('click',()=>switchTab('stats'));
+    tabSettings.addEventListener('click',()=>switchTab('settings'));
+    
+    filterQuestions();
+    updateStatsDisplay();
+</script>
+</body>
+</html>
